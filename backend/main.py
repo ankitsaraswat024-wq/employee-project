@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime
 from pathlib import Path
 from typing import Optional
+import os
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,8 +24,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Employee Management API", lifespan=lifespan)
 
 app.add_middleware(
+ origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+if os.getenv("FRONTEND_URL"):
+    origins.append(os.getenv("FRONTEND_URL").rstrip("/"))
+
+app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

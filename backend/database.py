@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DB_CONFIG = {
+    "dbname": os.getenv("DB_NAME", "employee_master_data"),
+    "sslmode": os.getenv("DB_SSLMODE", "prefer"),
     "host": os.getenv("DB_HOST", "localhost"),
     "port": os.getenv("DB_PORT", "5432"),
     "user": os.getenv("DB_USER", "postgres"),
