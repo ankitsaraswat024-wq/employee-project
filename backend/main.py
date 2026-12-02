@@ -23,8 +23,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Employee Management API", lifespan=lifespan)
 
-app.add_middleware(
- origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+
 if os.getenv("FRONTEND_URL"):
     origins.append(os.getenv("FRONTEND_URL").rstrip("/"))
 
@@ -35,7 +35,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # Photos are stored next to this file, so it works no matter where uvicorn is started from
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
